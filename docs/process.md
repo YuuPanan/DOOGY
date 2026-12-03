@@ -1,5 +1,9 @@
 # 纯净源码交付与协作流程
 
+## iPhone 离线演示
+
+进入 [ios-phone-demo](../ios-phone-demo/README.md) 后独立执行 `npm ci`、`npm run check` 和 `npm test`。`npm run demo:ios` 负责启动 Expo Go 局域网预览，演示所需的配置由该入口设置并随其退出。扫码预览、iPhone 上的交互和签名 Release 包分别记录验收结果。
+
 本源码副本用于前后端协同开发，保留完整软件流程及后续硬件接入合同。原开发目录与原数据独立保留；此副本不携带实际环境文件、业务数据库、历史 APK、缓存或本机验证归档。
 
 ## 当前范围
