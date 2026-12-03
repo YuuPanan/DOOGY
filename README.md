@@ -8,6 +8,7 @@ Android 优先的 React Native + TypeScript + Expo App，以及 TypeScript/NestJ
 
 | 文档 | 用途 |
 | --- | --- |
+| [iPhone 离线演示源码](ios-phone-demo/README.md) | 通过 Expo Go 启动 Pawch 英文界面，现场演示 SQLite 照护保存、历史和趋势 |
 | [fb.md](fb.md) | 前后端接口、请求和响应、权限、状态与联调规则 |
 | [OpenAPI JSON](docs/openapi.json) | 随源码提供的接口定义；运行时以 `/openapi.json` 为准 |
 | [Doggy_final.md](Doggy_final.md) | 当前功能需求、App 范围和外部能力边界 |

@@ -1,0 +1,185 @@
+import type { ServerErrorBody } from './serverErrorMessage';
+import validationIssues from './serverValidationIssues.json';
+
+const messages: Record<string, string> = {
+  ACK_CONFLICT: "This command already has a different acknowledgment.",
+  ACTIVITY_OVERLAP: "This activity period overlaps an existing record.",
+  ACTIVITY_TIME_INVALID: "The activity cannot end after the device sample time.",
+  ACTOR_ACCESS_REVOKED: "The account that started this request no longer has the required access.",
+  ALREADY_BOUND: "The pet or device is already paired.",
+  ALREADY_MEMBER: "This person is already a household member.",
+  ASSISTANT_MESSAGE_NOT_FOUND: "This conversation entry is unavailable.",
+  ATTACHMENT_LIMIT_REACHED: "Each care record can have up to 10 attachments.",
+  ATTACHMENT_REQUIRED: "Choose a file to attach.",
+  ATTACHMENT_TOO_LARGE: "Attachments must be 5 MiB or smaller.",
+  ATTEMPT_CONFLICT: "This attempt has changed. Reload it before continuing.",
+  AVATAR_NOT_FOUND: "No profile image is available.",
+  AVATAR_REQUIRED: "Choose a nonempty profile image.",
+  AVATAR_TOO_LARGE: "Profile images must be 5 MiB or smaller.",
+  BEHAVIOR_CONTEXT_NOT_FOUND: "Choose a behavior record that belongs to this pet.",
+  BEHAVIOR_CONTEXT_UNAVAILABLE: "The selected interpretation is not available yet.",
+  BEHAVIOR_RECORD_NOT_FOUND: "This behavior record is unavailable.",
+  BINDINGS_CHANGED: "Device pairings have changed. Reload the status report.",
+  BODY_TOO_LARGE: "The request exceeds the server size limit.",
+  CARE_AUTHOR_OR_OWNER_REQUIRED: "Only the household owner or a record author who still has write access can withdraw the record.",
+  CARE_RECORD_ALREADY_WITHDRAWN: "This record was already withdrawn for a different reason.",
+  CARE_RECORD_WITHDRAWN: "This care record has been withdrawn and cannot be changed.",
+  CLAIM_EXPIRED: "The pairing code has expired.",
+  CLAIM_LOCKED: "There have been too many attempts. Request a new pairing code.",
+  COLLAR_NOT_BOUND: "Pair a collar before marking the connection as complete.",
+  COMMAND_NOT_CURRENT: "The command expired, was canceled or was superseded.",
+  CONFIRMATION_REQUIRED: "Confirm the ID of the item you want to delete.",
+  CONFLICTING_WEIGHT: "The weight in kilograms must match the original value and unit.",
+  CONTACT_ALERT_NOT_CANCELLABLE: "There are no pending recipients to cancel.",
+  CONTACT_ALERT_NOT_FOUND: "This contact notification request is unavailable.",
+  CONTACT_ALERT_NOT_RETRYABLE: "Only completed requests with recipients whose delivery can be retried may be resubmitted.",
+  CONTACT_ALERT_SOURCE_INVALIDATED: "The original recipients are no longer available. Select them again and create a new request.",
+  CONTACT_CHANGED: "This contact has changed. Select the contact again and create a new request.",
+  CONTACT_DELETED: "This contact is unavailable for the current household.",
+  CONTACT_METHOD_REQUIRED: "Keep at least one contact method.",
+  CONTACT_METHOD_UNAVAILABLE: "The selected contact method is unavailable.",
+  CONTACT_NOT_FOUND: "This contact is unavailable.",
+  CONTENT_KIND_IMMUTABLE: "An existing content ID cannot change type.",
+  CONTENT_NOT_FOUND: "This content is unavailable or unpublished.",
+  CONTENT_VERSION_CHANGED: "This lesson has changed. Reload the latest version.",
+  CONTENT_VERSION_IMMUTABLE: "Text, source and review details are fixed for a published version.",
+  CONTENT_VERSION_REGRESSION: "The current content cannot revert to an older version.",
+  CONTEXT_TOO_LARGE: "There are too many records for the selected date.",
+  CONVERSATION_NOT_FOUND: "This conversation is unavailable.",
+  CUSTOM_TYPE_NOT_APPLICABLE: "A custom type applies only to a custom care record.",
+  DATA_MODE_CHANGED: "The service mode has changed.",
+  DEVICE_ADMIN_REQUIRED: "Device administrator access is required.",
+  DEVICE_ALREADY_CLAIMED: "Device administrators can maintain only unclaimed, unpaired devices.",
+  DEVICE_NOT_BOUND: "Pair a device with this pet first.",
+  DEVICE_STATE_CHANGED: "The device or its pairing has changed. Reload it before pairing again.",
+  DEVICE_UNAUTHENTICATED: "The device credentials are invalid.",
+  DIAGNOSTICS_UNAVAILABLE: "Diagnostic access is unavailable, expired or revoked.",
+  EMAIL_EXISTS: "This email address is already registered.",
+  EMPTY_ATTACHMENT: "The attachment is empty. Choose another file.",
+  EMPTY_UPDATE: "Change at least one field before saving.",
+  EVENT_CONFLICT: "This event ID or sequence number was used for a different message.",
+  EVENT_DATA_EXPIRED: "The original event was deleted or reached the end of its retention period.",
+  EVENT_NOT_RETRYABLE: "Only failed events and events in the dead-letter queue can be retried manually.",
+  EXPORT_SCOPE_REQUIRED: "Include a household ID for a household export. Omit it for a personal export.",
+  EXPORT_SECTION_NOT_FOUND: "This export section is unavailable.",
+  FEEDBACK_NOT_FOUND: "This feedback is unavailable.",
+  FUTURE_BEHAVIOR_WINDOW: "The observation period cannot end in the future.",
+  FUTURE_CONTENT_REVIEW: "The review time cannot be in the future.",
+  FUTURE_MEDIA_CAPTURE: "The recording start time cannot be in the future.",
+  FUTURE_MEDIA_END: "The recording end time cannot be in the future.",
+  FUTURE_OBSERVATION: "The observation time cannot be in the future.",
+  HEALTH_OBSERVATION_NOT_FOUND: "This daily health observation is unavailable or has expired.",
+  IDEMPOTENCY_CONFLICT: "The same request key was used for different content. Reload before starting a new request.",
+  INTEGRATION_DISABLED: "The provider integration is available only in API mode.",
+  INTEGRATION_NOT_CONFIGURED: "The provider's webhook secret is not configured.",
+  INTERNAL_ERROR: "The server could not complete the request. Reload to check its status.",
+  INTERPRETATION_EVIDENCE_UNAVAILABLE: "The evidence for this interpretation is no longer available.",
+  INTERPRETATION_FEEDBACK_REQUIRED: "Submit feedback from the interpretation task after checking the current attempt.",
+  INTERPRETATION_FEEDBACK_UNAVAILABLE: "Feedback requires a successful interpretation with a valid source.",
+  INTERPRETATION_NOT_CANCELLABLE: "This interpretation has already finished.",
+  INTERPRETATION_NOT_FOUND: "This interpretation task is unavailable.",
+  INTERPRETATION_NOT_RETRYABLE: "Only failed or canceled interpretations can be retried.",
+  INTERPRETATION_WINDOW_REQUIRED: "The media duration is unknown. Enter both a start and an end time.",
+  INVALID_ATTACHMENT_CONTENT: "The file contents do not match the attachment type.",
+  INVALID_AVATAR_CONTENT: "The file contents do not match the profile image type.",
+  INVALID_BEHAVIOR_REFERENCE: "Choose a behavior record for this pet that references the same media file.",
+  INVALID_CLAIM: "The pairing code is incorrect.",
+  INVALID_CONTENT_KIND: "The lesson catalog accepts lessons only.",
+  INVALID_CREDENTIALS: "Check your email and password, then sign in again.",
+  INVALID_CURSOR: "This page is no longer available for the current selection. Reload the list.",
+  INVALID_DATE: "This date does not exist in the selected time zone.",
+  INVALID_DELETION_RECEIPT: "The ownership transfer record is missing its recipient.",
+  INVALID_EXPORT_CURSOR: "This export page is unavailable. Restart the export for this account and section.",
+  INVALID_EXPORT_CUTOFF: "The export cutoff must be in the past or present.",
+  INVALID_JSON: "The server could not read the request body.",
+  INVALID_LESSON_STEP: "This step does not belong to the selected lesson version.",
+  INVALID_MEDIA_CONTENT: "The media could not be validated. Choose a complete, playable M4A, MP3, WAV or MP4 file.",
+  INVALID_MEDIA_DURATION: "The media duration could not be verified.",
+  INVALID_PASSWORD_RESET: "The password reset information is invalid or expired.",
+  INVALID_RANGE: "Check the start and end of the selected date range.",
+  INVALID_REFRESH_TOKEN: "Your session has expired. Sign in again.",
+  INVALID_TIMEZONE: "Enter a valid IANA time zone.",
+  INVALID_TOILETING_REFERENCE: "Choose an active toileting record for this pet on the selected day.",
+  INVALID_WEBHOOK_SIGNATURE: "The webhook signature or timestamp is invalid.",
+  INVITATION_EMAIL_MISMATCH: "Sign in with the invited email address to accept this invitation.",
+  INVITATION_NOT_FOUND: "This invitation is unavailable, already accepted or expired.",
+  LOST_MODE_ACTIVE: "Stop the active lost-pet session before changing normal reporting settings.",
+  LOST_MODE_REQUIRED: "Start a lost-pet session before sharing the location.",
+  MEDIA_NOT_FOUND: "This media file is unavailable for the current pet.",
+  MEDIA_REQUIRED: "Choose a nonempty media file.",
+  MEDIA_SOURCE_DELETED: "The original media file has been deleted.",
+  MEDIA_SOURCE_UNAVAILABLE: "The selected behavior has no usable media.",
+  MEDIA_TOO_LARGE: "Media files must be 20 MiB or smaller.",
+  MEDIA_TOO_LONG: "Audio and video must be 60 seconds or shorter.",
+  MEDIA_VALIDATOR_BUSY: "The media validator is busy. Try again later.",
+  MEDIA_VALIDATOR_NOT_CONFIGURED: "Media validation is unavailable on the server. The file was not saved.",
+  MODEL_NOT_CONFIGURED: "No interpretation model is configured.",
+  NOT_BOUND: "The device is not currently paired.",
+  NOT_FOUND: "This item is unavailable or you do not have access to it.",
+  NOT_RETRYABLE: "Only notifications that ended in failure can be retried.",
+  OBSERVATION_DATE_MISMATCH: "Enter an observation time within the selected local date.",
+  OBSERVATION_EVIDENCE_NOT_FOUND: "The evidence for this observation is unavailable or has expired.",
+  ONBOARDING_INCOMPLETE: "Choose a pet, then pair a collar or skip pairing.",
+  OWNER_IMMUTABLE: "The household owner's membership and role cannot be changed here.",
+  OWNER_REQUIRED: "Only the household owner can perform this action.",
+  OWNER_TARGET_NOT_MEMBER: "Choose a current household member as the new owner.",
+  OWNER_TARGET_UNAVAILABLE: "The new owner's account is unavailable.",
+  OWNER_TRANSFER_REQUIRED: "Complete the required ownership transfer before continuing.",
+  DEVICE_RELEASE_REQUIRED: "Unpair and release your device from the shared household before closing your account.",
+  PASSWORD_RECOVERY_NOT_FOUND: "This password recovery request is unavailable.",
+  PASSWORD_RECOVERY_RATE_LIMITED: "Too many password recovery requests. Try again later.",
+  RANGE_TOO_LARGE: "Choose a date range of 31 days or less.",
+  RAW_BODY_REQUIRED: "The webhook requires its original JSON body.",
+  READ_ONLY: "Your household role gives you read-only access.",
+  RECIPIENT_CONSENT_REQUIRED: "Confirm the recipient's consent in their contact details first.",
+  REQUEST_EXPIRED: "This request has expired. Select the recipients again.",
+  SAME_OWNER: "Choose a different household member.",
+  SERIAL_EXISTS: "This device serial number is already in use.",
+  SHARE_NOT_FOUND: "This location share is unavailable or has expired.",
+  SHARE_OWNER_REQUIRED: "Only the person who created the share or the household owner can revoke it.",
+  SOURCE_INVALIDATED: "The original source is no longer available. Start a new question.",
+  SUPPORT_STAFF_REQUIRED: "Support staff access is required.",
+  TASK_STATE_CONFLICT: "The task has changed. Reload its status.",
+  TOO_MANY_ATTEMPTS: "Too many sign-in attempts. Try again later.",
+  UNAUTHENTICATED: "Sign in again to continue.",
+  UNBIND_FIRST: "Unpair the device before continuing.",
+  UNSATISFIABLE_MEDIA_RANGE: "The requested byte range is invalid or exceeds the media file size.",
+  UNSUPPORTED_ATTACHMENT_TYPE: "Choose a JPEG, PNG, WebP or PDF attachment.",
+  UNSUPPORTED_AVATAR_TYPE: "Choose a JPEG, PNG or WebP profile image.",
+  UNSUPPORTED_MEDIA_CODEC: "Use a supported WAV, MP3, M4A or MP4 file with at most one audio and one video track.",
+  VALIDATION_ERROR: "Check the request fields and try again.",
+  VERSION_CONFLICT: "A newer version has been saved. Reload the item before continuing.",
+  VERSION_MISMATCH: "The acknowledgment version does not match the command.",
+  WEIGHT_HISTORY_EXISTS: "Withdraw the active weight records before clearing this weight.",
+};
+
+function fallback(status: number) {
+  if (status === 401) return 'Sign in again to continue.';
+  if (status === 403) return 'Your account does not have access to this action.';
+  if (status === 404) return 'This item is unavailable.';
+  if (status === 409) return 'The saved state has changed. Reload before continuing.';
+  if (status === 429) return 'Too many requests. Try again later.';
+  if (status >= 500) return 'The server could not complete the request. Reload to check its status.';
+  return 'The request could not be completed. Check the details and try again.';
+}
+
+const hasHan = (text: string) => /\p{Script=Han}/u.test(text);
+
+export function serverErrorMessage(status: number, body: ServerErrorBody) {
+  const code = body.code || `HTTP_${status}`;
+  const texts = Array.isArray(body.message) ? body.message : [body.message];
+  const english = texts.filter((text): text is string => typeof text === 'string' && !!text.trim() && !hasHan(text));
+  const needsTranslation = !english.length || english.length !== texts.length;
+  if (needsTranslation) english.push(Object.hasOwn(messages, code) ? messages[code] : fallback(status));
+  if (Array.isArray(body.issues)) {
+    for (const issue of body.issues) {
+      if (!issue) continue;
+      const path = Array.isArray(issue.path) ? issue.path.join('.') : '';
+      let detail = typeof issue.message === 'string' ? issue.message.trim() : '';
+      if (hasHan(detail)) detail = Object.hasOwn(validationIssues, detail) ? validationIssues[detail as keyof typeof validationIssues] : '';
+      if (path || detail) english.push(path ? `${path}: ${detail || 'Check this value.'}` : detail);
+    }
+  }
+  const message = [...new Set(english)].join('; ');
+  return body.code || needsTranslation ? `${message} (${code})` : message;
+}
